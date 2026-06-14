@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wordle ∞</title>
+<meta name="description" content="Wordle ∞ — guess the hidden five-letter word in six tries. Free, no login, unlimited rounds.">
+<meta name="theme-color" content="#0d0e12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wordle.css">
+</head>
+<body>
+<header>
+  <div class="h-side">
+    <button class="ico" id="btn-help" title="How to play">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+    </button>
+  </div>
+  <span class="h-title">Word<em>le</em> ∞</span>
+  <div class="h-side">
+    <button class="ico" id="btn-stats" title="Statistics">
+      <svg viewBox="0 0 24 24"><path d="M16 11V3H8v6H2v12h20V11h-6zm-6-6h4v14h-4V5zm-6 6h4v8H4v-8zm16 8h-4v-6h4v6z"/></svg>
+    </button>
+    <button class="ico" id="btn-settings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.22-.07.47.12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="app">
+<nav id="sidebar">
+  <a class="sb-btn" href="../geo/" title="GeoIQ">🌍<span class="sb-lbl">Globe</span></a>
+  <a class="sb-btn" href="../geo/#flag" title="FlagIQ">🏁<span class="sb-lbl">Flag</span></a>
+  <div class="sb-sep"></div>
+  <button class="sb-btn active" title="Wordle ∞">🔤<span class="sb-lbl">Wordle</span></button>
+  <a class="sb-btn" href="../" title="All games" style="margin-top:auto">🏠<span class="sb-lbl">Home</span></a>
+</nav>
+<main>
+  <div id="toasts"></div>
+  <div id="board"></div>
+  <div id="kb">
+    <div class="kr" id="kr0"></div>
+    <div class="kr" id="kr1"></div>
+    <div class="kr" id="kr2"></div>
+  </div>
+</main>
+</div>
+
+<!-- STATS -->
+<div class="overlay" id="ov-stats">
+  <div class="modal">
+    <button class="m-close" id="cl-stats">&#x2715;</button>
+    <div class="m-title">Statistics</div>
+    <div class="sg">
+      <div class="sb"><div class="sv" id="s-played">0</div><div class="sl">Played</div></div>
+      <div class="sb"><div class="sv" id="s-win">0</div><div class="sl">Win %</div></div>
+      <div class="sb"><div class="sv" id="s-str">0</div><div class="sl">Streak</div></div>
+      <div class="sb"><div class="sv" id="s-max">0</div><div class="sl">Best streak</div></div>
+    </div>
+    <div class="dist-ttl">Guess distribution</div>
+    <div id="dist"></div>
+    <div class="stat-new"><button class="btn-new" id="stats-ng">New Game</button></div>
+  </div>
+</div>
+
+<!-- HELP -->
+<div class="overlay" id="ov-help">
+  <div class="modal">
+    <button class="m-close" id="cl-help">&#x2715;</button>
+    <div class="m-title">How to play</div>
+    <p class="ht">Guess the <strong>WORDLE</strong> in 6 tries.</p>
+    <hr class="divider">
+    <p class="ht">Each guess must be a valid 5-letter word. Press <strong>Enter</strong> to submit.</p>
+    <p class="ht" style="margin-top:8px">The tile colours show how close your guess was:</p>
+    <hr class="divider">
+    <div>
+      <div class="ex-tiles">
+        <div class="ex-tile c">W</div><div class="ex-tile">E</div><div class="ex-tile">A</div><div class="ex-tile">R</div><div class="ex-tile">Y</div>
+      </div>
+      <p class="ht"><strong>W</strong> is in the word and in the right spot.</p>
+    </div>
+    <div style="margin-top:12px">
+      <div class="ex-tiles">
+        <div class="ex-tile">P</div><div class="ex-tile">I</div><div class="ex-tile p">L</div><div class="ex-tile">L</div><div class="ex-tile">S</div>
+      </div>
+      <p class="ht"><strong>L</strong> is in the word but in the wrong spot.</p>
+    </div>
+    <div style="margin-top:12px">
+      <div class="ex-tiles">
+        <div class="ex-tile">V</div><div class="ex-tile">A</div><div class="ex-tile">G</div><div class="ex-tile a">U</div><div class="ex-tile">E</div>
+      </div>
+      <p class="ht"><strong>U</strong> is not in the word in any spot.</p>
+    </div>
+    <hr class="divider">
+    <p class="ht" style="text-align:center;font-weight:700">Play as many rounds as you like!</p>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="overlay" id="ov-settings">
+  <div class="modal">
+    <button class="m-close" id="cl-settings">&#x2715;</button>
+    <div class="m-title">Settings</div>
+    <div class="sr">
+      <div><div class="sl2">Dark mode</div></div>
+      <label class="tog"><input type="checkbox" id="t-dark" checked><span class="tog-sl"></span></label>
+    </div>
+    <div class="sr">
+      <div><div class="sl2">High contrast</div><div class="sd">For colour-blind players</div></div>
+      <label class="tog"><input type="checkbox" id="t-hc"><span class="tog-sl"></span></label>
+    </div>
+    <div class="sr">
+      <div><div class="sl2">Hard mode</div><div class="sd">Revealed hints must be used in later guesses</div></div>
+      <label class="tog"><input type="checkbox" id="t-hard"><span class="tog-sl"></span></label>
+    </div>
+    <div class="sr">
+      <div><div class="sl2">Clear statistics</div></div>
+      <button class="btn-sm" id="clr-stats">Clear</button>
+    </div>
+  </div>
+</div>
+
+<script src="wordle.js"></script>
+</body>
+</html>
